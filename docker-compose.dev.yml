@@ -1,0 +1,26 @@
+version: '3.9'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: deps
+    command: npm run dev
+    ports:
+      - '3000:3000'
+    environment:
+      - NODE_ENV=development
+      - DATABASE_PATH=/app/data/snippets.db
+      - NEXT_PUBLIC_APP_URL=http://localhost:3000
+      - RATE_LIMIT_RPM=200
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+      - snippet_data_dev:/app/data
+    restart: unless-stopped
+
+volumes:
+  snippet_data_dev:
+    driver: local
